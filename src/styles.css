@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Lora', Georgia, serif;
+  --color-paper: #0b0f1c;
+  --color-card: #121830;
+  --color-ink: #e8eaf4;
+  --color-mist: #98a0b8;
+  --color-line: #252d4a;
+  --color-drift: #8b93f8;
+  --color-drift-deep: #6b74e8;
+  --color-drift-soft: #1e2545;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.display { font-family: var(--font-display); }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-drift); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--color-drift); color: #0b0f1c; font-weight: 600;
+  padding: 0.8rem 1.6rem; border-radius: 999px; font-size: 0.95rem;
+  transition: background 0.15s, transform 0.1s; cursor: pointer; border: none;
+}
+.btn-primary:hover { background: #a6acf9; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: transparent; color: var(--color-ink); font-weight: 500;
+  padding: 0.8rem 1.4rem; border-radius: 999px; font-size: 0.95rem;
+  border: 1px solid var(--color-line); cursor: pointer; transition: border-color 0.15s;
+}
+.btn-ghost:hover { border-color: var(--color-mist); }
+
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 1.1rem; }
+
+.field {
+  width: 100%; border-radius: 0.6rem; border: 1px solid var(--color-line);
+  background: #0e1426; color: var(--color-ink); padding: 0.65rem 0.9rem;
+  font-size: 0.9rem; outline: none;
+}
+.field:focus { border-color: var(--color-drift); }
+.field::placeholder { color: var(--color-mist); opacity: 0.6; }
+
+/* ---- playing stage ---- */
+.sleep-stage { position: relative; }
+
+.timer-face { font-family: var(--font-display); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.timer-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.45rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--color-line); background: var(--color-card);
+  font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: border-color 0.12s, color 0.12s;
+  color: var(--color-mist);
+}
+.timer-chip.on { border-color: var(--color-drift); color: var(--color-ink); background: var(--color-drift-soft); }
+
+.calmdot { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid var(--color-line);
+  display: grid; place-items: center; font-weight: 600; cursor: pointer; transition: all 0.12s;
+  background: var(--color-card); color: var(--color-mist); }
+.calmdot.on { background: var(--color-drift); color: #0b0f1c; border-color: var(--color-drift); }
+
+/* landing tiles */
+.sound-tile { position: relative; overflow: hidden; border-radius: 1.1rem; padding: 1.4rem 1.2rem;
+  border: 1px solid var(--color-line); background: var(--color-card); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.sound-tile:hover { transform: translateY(-3px); border-color: var(--color-drift); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.sound-tile .motif { width: 4.5rem; height: 4.5rem; border-radius: 50%; margin: 0 auto 0.9rem;
+  display: grid; place-items: center; color: var(--color-drift); background: var(--color-drift-soft); }
+
+.scene-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.4rem; border-radius: 999px;
+  border: 1.5px solid var(--color-line); background: var(--color-card); color: var(--color-ink);
+  font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: border-color 0.12s;
+}
+.scene-chip .swatch { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.scene-chip.on { border-color: var(--color-drift); }
+.scene-chip.on .swatch { box-shadow: 0 0 0 2px var(--color-drift-soft); }
+
+.volume-slider { accent-color: var(--color-drift); width: 9rem; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.55); }
+  36% { transform: scale(1); }
+  55% { transform: scale(1); }
+}
