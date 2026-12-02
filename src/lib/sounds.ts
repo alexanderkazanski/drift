@@ -70,7 +70,7 @@ export const TIMER_OPTIONS = [
   { label: '45 min', seconds: 45 * 60 },
   { label: '1 hour', seconds: 60 * 60 },
   { label: '90 min', seconds: 90 * 60 },
-  { label: 'All night', seconds: 8 * 60 * 60 },
+  { label: 'All night', seconds: 8 * 60 * 60, pro: true },
 ]
 
 // How long the fade-to-silence takes when the timer ends.

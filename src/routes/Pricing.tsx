@@ -54,7 +54,7 @@ export function Pricing() {
             <p className="eyebrow mb-2" style={{ color: 'var(--color-mist)' }}>Free</p>
             <p className="display text-4xl mb-4">$0</p>
             <ul className="space-y-2.5 text-sm text-mist flex-1">
-              {['All 6 soundscapes', 'Timers up to 8 hours', 'Sleep log + morning check-in', 'Coach insights', 'Works fully as a guest'].map((f) => (
+              {['All 6 soundscapes', 'Timers up to 90 minutes', 'Sleep log + morning check-in', 'Coach insights', 'Works fully as a guest'].map((f) => (
                 <li key={f} className="flex gap-2"><Check size={16} className="text-mist shrink-0 mt-0.5" />{f}</li>
               ))}
             </ul>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Play, Square, Volume2 } from 'lucide-react'
 import { soundscapeById, TIMER_OPTIONS, FADE_SECONDS, SleepEngine } from '../lib/sounds'
 import { SOUND_ICONS } from '../lib/icons'
@@ -9,6 +9,7 @@ import { saveSession, loadSessions } from '../lib/sessions'
 import { loadLogs } from '../lib/logs'
 import { coachSession, type Coaching } from '../lib/coaching'
 import { streakNights, sessionsThisWeek, averageQuality } from '../lib/stats'
+import { usePro } from '../lib/pro'
 
 type Stage = 'setup' | 'playing' | 'done'
 
@@ -34,6 +35,8 @@ export function Session() {
   const sound = soundscapeById(id ?? '')
   const Icon = SOUND_ICONS[sound.id] ?? Volume2
 
+  const navigate = useNavigate()
+  const { isPro } = usePro()
   const [stage, setStage] = useState<Stage>('setup')
   const [targetSeconds, setTargetSeconds] = useState(() => readNum(TIMER_KEY, 30 * 60))
   const [sceneId, setSceneId] = useState(() => localStorage.getItem(SCENE_KEY) ?? sound.sceneId)
@@ -134,9 +137,10 @@ export function Session() {
               <button
                 key={t.seconds}
                 className={`timer-chip ${targetSeconds === t.seconds ? 'on' : ''}`}
-                onClick={() => setTargetSeconds(t.seconds)}
+                onClick={() => (t.pro && !isPro ? navigate('/pricing') : setTargetSeconds(t.seconds))}
+                title={t.pro && !isPro ? 'Drift Pro' : undefined}
               >
-                {t.label}
+                {t.label}{t.pro && !isPro ? ' 🔒' : ''}
               </button>
             ))}
           </div>
