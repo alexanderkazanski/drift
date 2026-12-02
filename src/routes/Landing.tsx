@@ -40,7 +40,7 @@ export function Landing() {
               Sign in
             </Link>
           </div>
-          <p className="text-white/40 text-xs mt-4">No account needed · works offline · no subscriptions</p>
+          <p className="text-white/40 text-xs mt-4">No account needed · works offline · <Link to="/pricing" className="underline underline-offset-2">Pro optional</Link></p>
         </div>
       </section>
 
